@@ -14,14 +14,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: routed-anecdotes/package-lock.json
-      - name: Install application dependencies
+      - name: Install app dependencies
         working-directory: routed-anecdotes
-        run: npm ci
+        run: npm install
+      - name: Install test dependencies
+        working-directory: routed-anecdotes-tests
+        run: npm install
+      - name: Install Playwright Chromium
+        working-directory: routed-anecdotes-tests
+        run: npx playwright install --with-deps chromium
       - name: Lint
         working-directory: routed-anecdotes
         run: npm run lint
       - name: Build
         working-directory: routed-anecdotes
         run: npm run build
+      - name: Playwright tests
+        working-directory: routed-anecdotes-tests
+        run: npx playwright test
