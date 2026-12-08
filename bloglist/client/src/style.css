@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+:root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #172033; background: #f4f6fb; }
+body { margin: 0; min-width: 320px; }
+button, input { font: inherit; }
+button { border: 0; border-radius: 8px; padding: .62rem 1rem; background: #2457d6; color: white; font-weight: 650; cursor: pointer; }
+button:hover { background: #1945b5; }
+button:disabled { opacity: .6; cursor: wait; }
+a { color: #2457d6; }
+.container { max-width: 900px; margin: 2.5rem auto; padding: 0 1.25rem 3rem; }
+.navigation { display: flex; gap: 1.2rem; align-items: center; padding: 1rem 1.25rem; background: white; border: 1px solid #e1e6f0; border-radius: 12px; margin-bottom: 1.5rem; }
+.navigation a { font-weight: 700; text-decoration: none; text-transform: capitalize; }
+.nav-spacer { flex: 1; }
+h1, h2 { letter-spacing: -.035em; }
+form { display: grid; gap: .65rem; max-width: 460px; background: white; border: 1px solid #e1e6f0; border-radius: 12px; padding: 1.4rem; margin: 1rem 0 1.5rem; }
+form label { font-size: .92rem; font-weight: 650; }
+input { width: 100%; border: 1px solid #cbd3e1; border-radius: 7px; padding: .65rem .75rem; background: #fff; }
+.blog { background: white; border: 1px solid #e1e6f0; border-radius: 10px; padding: 1rem 1.1rem; margin: .75rem 0; }
+.blog-summary { display: flex; align-items: center; gap: .8rem; }
+.blog-summary strong { flex: 1; }
+.blog-details { margin-top: .9rem; border-top: 1px solid #edf0f5; padding-top: .7rem; }
+.notification { border-radius: 9px; padding: .85rem 1rem; margin: 1rem 0; font-weight: 650; border: 1px solid; }
+.notification.success { color: #146c43; background: #eaf7ef; border-color: #a8dfbd; }
+.notification.error, .error-boundary { color: #a12631; background: #fff0f1; border: 1px solid #f0b4ba; border-radius: 9px; padding: 1rem; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { text-align: left; padding: .8rem; border-bottom: 1px solid #e1e6f0; }
+@media (max-width: 600px) { .container { margin-top: 1rem; } .navigation { flex-wrap: wrap; } }
