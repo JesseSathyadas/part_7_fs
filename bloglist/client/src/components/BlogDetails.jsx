@@ -24,7 +24,7 @@ const BlogDetails = () => {
     onError: () => notify('Could not add comment', 'error'),
   })
 
-  if (!blog) return <p>Blog not found. <Link to="/">blogs</Link></p>
+  if (!blog) return <p>Blog not found. <Link to="/">Back to blogs</Link></p>
   // Deliberately access the populated owner as part of rendering; the ErrorBoundary
   // contains malformed backend records such as a missing user reference.
   const ownerName = blog.user.name
@@ -49,7 +49,7 @@ const BlogDetails = () => {
         </form>
         <ul>{(blog.comments || []).map((entry, index) => <li key={`${index}-${entry}`}>{entry}</li>)}</ul>
       </section>
-      <Link to="/">blogs</Link>
+      <Link to="/">Back to blogs</Link>
     </main>
   )
 }
