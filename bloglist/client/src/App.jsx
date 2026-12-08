@@ -118,11 +118,12 @@ const NotFound = () => <main><h2>Page not found</h2><Link to="/">blogs</Link></m
 
 const AppRoutes = () => {
   const { user } = useUser()
+  const { notification } = useNotification()
   useEffect(() => { api.setToken(user?.token || null) }, [user])
   return (
     <div className="container">
       <Navigation />
-      <Notification notification={useNotification().notification} />
+      <Notification notification={notification} />
       <ErrorBoundary>
         <Routes>
           <Route path="/" element={<BlogList />} />
