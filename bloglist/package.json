@@ -5,10 +5,14 @@
   "scripts": {
     "dev": "concurrently \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
     "build": "npm run build --prefix client",
-    "start": "npm start --prefix server",
+    "start": "cross-env NODE_ENV=production npm start --prefix server",
     "start:test": "npm run start:test --prefix server",
     "lint": "npm run lint --prefix client && npm run lint --prefix server",
     "format": "prettier --write \"client/src/**/*.{js,jsx,css}\" \"server/**/*.{js,json}\""
   },
-  "devDependencies": { "concurrently": "^9.1.2", "prettier": "^3.4.2" }
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "prettier": "^3.4.2"
+  }
 }

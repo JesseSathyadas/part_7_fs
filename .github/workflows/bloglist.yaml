@@ -45,6 +45,17 @@ jobs:
       - name: Run lint
         working-directory: bloglist
         run: npm run lint
+      - name: Verify production static hosting
+        working-directory: bloglist
+        run: |
+          NODE_ENV=production PORT=3002 MONGODB_URI="$TEST_MONGODB_URI" SECRET="$SECRET" npm start --prefix server >/tmp/bloglist-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://localhost:3002/ >/tmp/bloglist-index.html; then break; fi
+            sleep 2
+          done
+          grep -q '<div id="root"></div>' /tmp/bloglist-index.html
       - name: Run official Playwright tests
         working-directory: bloglist-tests
         run: npm test
