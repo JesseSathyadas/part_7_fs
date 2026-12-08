@@ -1,0 +1,9 @@
+:root { font-family: system-ui, sans-serif; color: #243047; background: #f7f8fb; }
+body { margin: 0; }
+#root { max-width: 900px; margin: 0 auto; padding: 2rem; }
+h1 { color: #172554; }
+a { margin-right: .75rem; }
+form div { margin: .75rem 0; }
+input { display: block; min-width: 20rem; padding: .4rem; margin-top: .25rem; }
+button { margin: .35rem .5rem .35rem 0; padding: .35rem .75rem; cursor: pointer; }
+li { margin: .5rem 0; }
