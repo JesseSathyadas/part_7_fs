@@ -1,0 +1,68 @@
+name: bloglist tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    env:
+      NODE_ENV: test
+      PORT: 3001
+      SECRET: ci-test-secret
+      TEST_MONGODB_URI: mongodb://localhost:27017/bloglist-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install root tools
+        working-directory: bloglist
+        run: npm install
+      - name: Install server dependencies
+        working-directory: bloglist/server
+        run: npm install
+      - name: Install client dependencies
+        working-directory: bloglist/client
+        run: npm install
+      - name: Install test dependencies
+        working-directory: bloglist-tests
+        run: npm install
+      - name: Install Playwright Chromium
+        working-directory: bloglist-tests
+        run: npx playwright install --with-deps chromium
+      - name: Run frontend build
+        working-directory: bloglist/client
+        run: npm run build
+      - name: Run lint
+        working-directory: bloglist
+        run: npm run lint
+      - name: Verify production static hosting
+        working-directory: bloglist
+        run: |
+          NODE_ENV=production PORT=3002 MONGODB_URI="$TEST_MONGODB_URI" SECRET="$SECRET" npm start --prefix server >/tmp/bloglist-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://localhost:3002/ >/tmp/bloglist-index.html; then break; fi
+            sleep 2
+          done
+          grep -q '<div id="root"></div>' /tmp/bloglist-index.html
+      - name: Run official Playwright tests
+        working-directory: bloglist-tests
+        run: npm test
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloglist-playwright-report
+          path: bloglist-tests/playwright-report/
+          retention-days: 14
