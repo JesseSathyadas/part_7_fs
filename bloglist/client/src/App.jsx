@@ -114,7 +114,7 @@ const CreatePage = () => {
   return <main><BlogForm onCreate={async blog => { try { await mutation.mutateAsync(blog); return true } catch { return false } }} /></main>
 }
 
-const NotFound = () => <main><h2>Page not found</h2><Link to="/">blogs</Link></main>
+const NotFound = () => <main><h2>Page not found</h2><p>Use the navigation to return to the blog list.</p></main>
 
 const AppRoutes = () => {
   const { user } = useUser()
