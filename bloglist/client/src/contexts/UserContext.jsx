@@ -15,7 +15,7 @@ const reducer = (state, action) => {
   }
 }
 export const UserProvider = ({ children }) => {
-  const [user, dispatch] = useReducer(reducer, null, getUser)
+  const [user, dispatch] = useReducer(reducer, null, () => getUser())
   const value = useMemo(() => ({ user, dispatch }), [user])
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>
 }
